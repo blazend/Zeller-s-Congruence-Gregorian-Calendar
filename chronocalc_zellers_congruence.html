@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChronoCalc — Zeller's Congruence</title>
+<style>
+:root{--bg:#080b18;--panel:rgba(20,25,48,.78);--line:rgba(153,169,255,.18);--text:#f3f5ff;--muted:#a6aecb;--cyan:#61e7f5;--purple:#9b83ff;--pink:#ef86d8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 5%,#252052 0,transparent 36%),radial-gradient(ellipse at 90% 30%,#102d48 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:17px clamp(18px,5vw,70px);background:rgba(8,11,24,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.logo{font-weight:850;letter-spacing:-.7px;font-size:1.18rem}.logo span{color:var(--cyan)}.navlinks{display:flex;gap:25px;align-items:center}.navlinks a{color:var(--muted);text-decoration:none;font-size:.9rem;transition:.2s}.navlinks a:hover{color:white}
+button,.sound{font:inherit;cursor:pointer}.sound{border:1px solid var(--line);border-radius:999px;background:#171d38;color:var(--text);padding:9px 13px;font-size:.82rem}
+main{width:min(1100px,90%);margin:auto}.hero{padding:90px 0 60px;text-align:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(97,231,245,.28);background:rgba(97,231,245,.07);color:var(--cyan);border-radius:999px;padding:8px 14px;font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase}
+h1{font-size:clamp(2.6rem,7vw,5.4rem);line-height:1.02;letter-spacing:-3px;margin:25px auto 18px;max-width:850px}.gradient{background:linear-gradient(100deg,#fff 10%,var(--cyan) 48%,#b49aff 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:1.08rem;max-width:610px;line-height:1.7;margin:0 auto 28px}.primary,.secondary{border:0;border-radius:13px;padding:13px 20px;font-weight:750;transition:transform .2s,box-shadow .2s}.primary{color:#07121d;background:linear-gradient(110deg,var(--cyan),#9ce9ff);box-shadow:0 8px 28px rgba(97,231,245,.2)}.secondary{color:var(--text);background:#222946;border:1px solid var(--line)}button:hover{transform:translateY(-2px)}button:active{transform:translateY(1px) scale(.98)}
+.section{padding:48px 0;scroll-margin-top:90px}.section-head{text-align:center;margin-bottom:28px}.section-head h2{font-size:clamp(1.8rem,4vw,2.7rem);margin:0 0 9px;letter-spacing:-1px}.section-head p{color:var(--muted);margin:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:23px;padding:clamp(20px,4vw,34px);box-shadow:0 20px 65px rgba(0,0,0,.22);backdrop-filter:blur(16px)}
+.calc-grid{display:grid;grid-template-columns:1fr .9fr;gap:20px}.field-grid{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:12px}.field label{display:block;color:var(--muted);font-size:.8rem;margin:0 0 8px}.field input,.field select{width:100%;background:#0d1329;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);outline:none;font:inherit}.field input:focus,.field select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(97,231,245,.1)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.error{color:#ff9fae;font-size:.87rem;min-height:22px;margin-top:12px}.result{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:250px;background:linear-gradient(145deg,rgba(97,231,245,.09),rgba(155,131,255,.12));border:1px solid rgba(97,231,245,.2);border-radius:18px;padding:25px}.result .small{font-size:.78rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted)}.day{font-size:clamp(2.3rem,5vw,3.6rem);font-weight:850;letter-spacing:-2px;margin:9px 0;background:linear-gradient(90deg,var(--cyan),#c5b2ff);color:transparent;background-clip:text}.dateout{color:var(--muted)}.hvalue{margin-top:17px;background:rgba(8,11,24,.55);padding:8px 14px;border-radius:999px;font-size:.85rem;color:#d9e7ff}.result.pop{animation:pop .45s ease}@keyframes pop{0%{transform:scale(.96);opacity:.5}100%{transform:scale(1);opacity:1}}
+.examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.chip{background:#171e39;color:#cdd5f5;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:.8rem}
+.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;text-align:center;font-size:clamp(.9rem,2.5vw,1.25rem);line-height:1.9;padding:22px 12px;background:#0b1126;border:1px solid var(--line);border-radius:16px;overflow-wrap:anywhere;color:var(--cyan)}
+.variables{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}.variable{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}.variable b{display:block;color:var(--purple);font-size:1.2rem;margin-bottom:5px}.variable span{font-size:.77rem;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}.step{padding:15px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--line)}.step b{color:var(--cyan);display:block;margin-bottom:5px}.step p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.55}
+.history{display:flex;flex-direction:column;gap:9px;margin-top:16px}.history-item{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:.88rem}.history-item strong{color:var(--text)}
+footer{text-align:center;padding:35px 15px 45px;color:#7f89aa;font-size:.82rem}
+@media(max-width:760px){.navlinks{gap:12px}.navlinks a{font-size:.78rem}.calc-grid{grid-template-columns:1fr}.variables{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){nav{padding:14px}.navlinks a{display:none}.hero{padding:65px 0 35px}h1{letter-spacing:-1.8px}.field-grid{grid-template-columns:1fr 1fr}.field:first-child{grid-column:span 2}.steps{grid-template-columns:1fr}.variables{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">✦ Chrono<span>Calc</span></div>
+  <div class="navlinks"><a href="#calculator">Calculator</a><a href="#how">How it works</a><a href="#history">History</a></div>
+  <button class="sound" id="soundToggle" aria-label="Toggle sound">♫ Sound: On</button>
+</nav>
+<main>
+  <section class="hero">
+    <div class="eyebrow">✧ Mathematics of time</div>
+    <h1>Discover the day<br><span class="gradient">behind every date.</span></h1>
+    <p>Find the weekday of any Gregorian calendar date using Zeller's Congruence. Enter a date and watch the mathematics reveal the answer.</p>
+    <button class="primary" onclick="document.querySelector('#calculator').scrollIntoView({behavior:'smooth'})">Try the calculator&nbsp; ↘</button>
+  </section>
+
+  <section class="section" id="calculator">
+    <div class="section-head"><h2>Date calculator</h2><p>Choose a date and let the formula do the work.</p></div>
+    <div class="calc-grid">
+      <div class="panel">
+        <div class="field-grid">
+          <div class="field"><label for="day">Day</label><input id="day" type="number" min="1" max="31" value="17"></div>
+          <div class="field"><label for="month">Month</label><select id="month">
+            <option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12" selected>December</option>
+          </select></div>
+          <div class="field"><label for="year">Year</label><input id="year" type="number" min="1583" max="9999" value="2026"></div>
+        </div>
+        <div class="actions"><button class="primary" id="calculate">Calculate weekday ↗</button><button class="secondary" id="reset">Reset</button></div>
+        <div class="error" id="error" role="alert"></div>
+        <div class="examples"><span style="color:var(--muted);font-size:.8rem;align-self:center">Try:</span><button class="chip" data-date="1,1,2000">Jan 1, 2000</button><button class="chip" data-date="29,2,2024">Feb 29, 2024</button><button class="chip" data-date="17,12,2026">Dec 17, 2026</button></div>
+      </div>
+      <div class="result" id="result" aria-live="polite">
+        <div class="small">Your weekday is</div><div class="day" id="weekday">Thursday</div>
+        <div class="dateout" id="dateout">December 17, 2026</div>
+        <div class="hvalue" id="hvalue">Zeller's value: h = 5</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="section-head"><h2>How the formula works</h2><p>Zeller's Congruence converts a date into a number from 0 to 6.</p></div>
+    <div class="panel">
+      <div class="formula">h = (q + ⌊13(m + 1)/5⌋ + K + ⌊K/4⌋ + ⌊J/4⌋ + 5J) mod 7</div>
+      <div class="variables">
+        <div class="variable"><b>q</b><span>Day of month</span></div><div class="variable"><b>m</b><span>Month (Mar = 3 … Feb = 14)</span></div><div class="variable"><b>K</b><span>Year within century</span></div><div class="variable"><b>J</b><span>Zero-based century</span></div><div class="variable"><b>h</b><span>Weekday number</span></div>
+      </div>
+      <div class="steps">
+        <div class="step"><b>01 · Adjust the month</b><p>March is 3 through December is 12. January becomes 13 and February becomes 14 of the previous year.</p></div>
+        <div class="step"><b>02 · Split the year</b><p>K is the year within its century (year mod 100). J is the century (floor of year ÷ 100).</p></div>
+        <div class="step"><b>03 · Substitute</b><p>Put q, m, K, and J into the formula. The floor symbol means round down to a whole number.</p></div>
+        <div class="step"><b>04 · Read the answer</b><p>Take the result modulo 7: 0 Saturday, 1 Sunday, 2 Monday, 3 Tuesday, 4 Wednesday, 5 Thursday, 6 Friday.</p></div>
+      </div>
+      <div style="margin-top:20px;color:var(--muted);font-size:.9rem;line-height:1.6">This calculator uses the Gregorian calendar version of Zeller's Congruence. It validates the entered date, including leap years.</div>
+    </div>
+  </section>
+
+  <section class="section" id="history">
+    <div class="section-head"><h2>Recent calculations</h2><p>Your latest results appear here during this session.</p></div>
+    <div class="panel"><div id="historyList" class="history"><div style="color:var(--muted);font-size:.9rem">Your calculations will appear here.</div></div></div>
+  </section>
+</main>
+<footer>CHRONOCALC · Learn the mathematics behind the calendar.</footer>
+<script>
+const days=['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'];
+const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
+let soundOn=true, audioCtx=null, historyItems=[];
+function playTone(kind='click'){
+  if(!soundOn)return;
+  try{
+    audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+    osc.connect(gain);gain.connect(audioCtx.destination);
+    const now=audioCtx.currentTime;
+    const freq=kind==='success'?660:kind==='reset'?330:kind==='error'?180:480;
+    osc.type=kind==='success'?'sine':'triangle';
+    osc.frequency.setValueAtTime(freq,now);
+    if(kind==='success')osc.frequency.exponentialRampToValueAtTime(990,now+.12);
+    gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.075,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+(kind==='success'?.2:.09));
+    osc.start(now);osc.stop(now+(kind==='success'?.21:.1));
+  }catch(e){}
+}
+function zeller(day,month,year){
+  let q=day,m=month,y=year;
+  if(m===1||m===2){m+=12;y--;}
+  const K=y%100,J=Math.floor(y/100);
+  const h=((q+Math.floor(13*(m+1)/5)+K+Math.floor(K/4)+Math.floor(J/4)+5*J)%7+7)%7;
+  return {h,K,J,m,weekday:days[h]};
+}
+function calculate(){
+  const day=Number(document.getElementById('day').value),month=Number(document.getElementById('month').value),year=Number(document.getElementById('year').value);
+  const error=document.getElementById('error');error.textContent='';
+  if(!Number.isInteger(year)||year<1583||year>9999||!Number.isInteger(day)||!Number.isInteger(month)||month<1||month>12){error.textContent='Please enter a valid date between 1583 and 9999.';playTone('error');return;}
+  const max=new Date(Date.UTC(year,month,0)).getUTCDate();
+  if(day<1||day>max){error.textContent=`${monthNames[month-1]} ${year} has only ${max} days. Please check the date.`;playTone('error');return;}
+  const r=zeller(day,month,year),date=`${monthNames[month-1]} ${day}, ${year}`;
+  document.getElementById('weekday').textContent=r.weekday;
+  document.getElementById('dateout').textContent=date;
+  document.getElementById('hvalue').textContent=`Zeller's value: h = ${r.h}`;
+  const card=document.getElementById('result');card.classList.remove('pop');void card.offsetWidth;card.classList.add('pop');
+  historyItems.unshift({date,weekday:r.weekday,h:r.h});historyItems=historyItems.slice(0,6);renderHistory();playTone('success');
+}
+function renderHistory(){
+  const list=document.getElementById('historyList');
+  list.innerHTML=historyItems.map(x=>`<div class="history-item"><span>${x.date}</span><strong>${x.weekday} · h = ${x.h}</strong></div>`).join('');
+}
+document.getElementById('calculate').addEventListener('click',calculate);
+document.getElementById('reset').addEventListener('click',()=>{
+  document.getElementById('day').value='';document.getElementById('month').value='1';document.getElementById('year').value='';document.getElementById('error').textContent='';
+  document.getElementById('weekday').textContent='—';document.getElementById('dateout').textContent='Enter a date to begin';document.getElementById('hvalue').textContent='Zeller’s value: h = —';playTone('reset');
+});
+document.querySelectorAll('.chip').forEach(btn=>btn.addEventListener('click',()=>{const [d,m,y]=btn.dataset.date.split(',');document.getElementById('day').value=d;document.getElementById('month').value=m;document.getElementById('year').value=y;playTone();calculate();}));
+document.getElementById('soundToggle').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'♫ Sound: On':'♫ Sound: Off';if(soundOn)playTone();});
+document.querySelectorAll('button').forEach(btn=>{if(!['calculate','reset'].includes(btn.id)&&!btn.classList.contains('chip')&&btn.id!=='soundToggle')btn.addEventListener('click',()=>playTone());});
+calculate();
+</script>
+</body>
+</html>
