@@ -85,6 +85,54 @@
         </aside>
       </div>
     </section>
+  
+
+    <section id="how-it-works">
+      <div class="section-header">
+        <h2>How It Works</h2>
+        <p>Zeller's Congruence maps a Gregorian date to an index <code>h</code> from 0 (Saturday) to 6 (Friday).</p>
+      </div>
+
+      <div class="card">
+        <div class="formula-box">
+          h = (q + floor(13(m + 1) / 5) + K + floor(K / 4) + floor(J / 4) + 5J) mod 7
+        </div>
+
+        <div class="var-grid">
+          <div class="var-item"><strong>q</strong><span>Day of the month</span></div>
+          <div class="var-item"><strong>m</strong><span>Month (3 = Mar ... 14 = Feb)</span></div>
+          <div class="var-item"><strong>K</strong><span>Year of century (year mod 100)</span></div>
+          <div class="var-item"><strong>J</strong><span>Zero-based century (floor(year / 100))</span></div>
+          <div class="var-item"><strong>h</strong><span>Weekday index (0 = Sat ... 6 = Fri)</span></div>
+        </div>
+
+        <ol class="steps-list">
+          <li>
+            <strong>1. Adjust January and February</strong>
+            <p>Treat January as month 13 and February as month 14 of the preceding year.</p>
+          </li>
+          <li>
+            <strong>2. Split the adjusted year</strong>
+            <p>Set <code>J = floor(year / 100)</code> and <code>K = year mod 100</code>.</p>
+          </li>
+          <li>
+            <strong>3. Evaluate floor terms</strong>
+            <p>Compute <code>floor(13(m + 1) / 5)</code>, <code>floor(K / 4)</code>, and <code>floor(J / 4)</code>.</p>
+          </li>
+          <li>
+            <strong>4. Apply modulo 7</strong>
+            <p>Sum all terms and take the non-negative remainder modulo 7 to get the weekday.</p>
+          </li>
+        </ol>
+
+        <p class="note">
+          Applies to the proleptic/standard Gregorian calendar (years 1583 and later) and checks month lengths including leap years.
+        </p>
+      </div>
+    </section>
+
+
+    
 
     <section id="pseudocode">
       <div class="section-header">
