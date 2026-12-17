@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zeller's Congruence — Gregorian Weekday Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <nav class="container nav" aria-label="Primary">
+      <a class="brand" href="#calculator">Zeller's Congruence</a>
+      <ul class="nav-links">
+        <li><a href="#calculator">Calculator</a></li>
+        <li><a href="#pseudocode">Pseudocode</a></li>
+        <li><a href="#contributions">Contributions</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="calculator">
+      <div class="section-header">
+        <h1>Gregorian Weekday Calculator</h1>
+        <p>Compute the day of the week for any date from 1583 to 9999 using Zeller's Congruence.</p>
+      </div>
+
+      <div class="calc-layout">
+        <form class="card" id="calcForm" novalidate>
+          <div class="fields">
+            <div>
+              <label for="day">Day</label>
+              <input id="day" name="day" type="number" min="1" max="31" value="17" required>
+            </div>
+
+            <div class="field-month">
+              <label for="month">Month</label>
+              <select id="month" name="month">
+                <option value="1">January</option>
+                <option value="2">February</option>
+                <option value="3">March</option>
+                <option value="4">April</option>
+                <option value="5">May</option>
+                <option value="6">June</option>
+                <option value="7">July</option>
+                <option value="8">August</option>
+                <option value="9">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12" selected>December</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="year">Year</label>
+              <input id="year" name="year" type="number" min="1583" max="9999" value="2026" required>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn-primary" type="submit">Calculate</button>
+            <button class="btn-secondary" type="button" id="resetBtn">Reset</button>
+          </div>
+
+          <p class="error" id="errorMsg" role="alert"></p>
+
+          <div class="presets">
+            <span>Presets:</span>
+            <button class="preset-btn" type="button" data-date="1,1,2000">Jan 1, 2000</button>
+            <button class="preset-btn" type="button" data-date="29,2,2024">Feb 29, 2024</button>
+            <button class="preset-btn" type="button" data-date="17,12,2026">Dec 17, 2026</button>
+          </div>
+        </form>
+
+        <aside class="result-box" aria-live="polite">
+          <div class="result-label">Weekday</div>
+          <div class="result-day" id="weekdayOut">Thursday</div>
+          <div class="result-date" id="dateOut">December 17, 2026</div>
+          <div class="result-meta" id="metaOut">h = 5 · m = 12 · K = 26 · J = 20</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="pseudocode">
+      <div class="section-header">
+        <h2>Pseudocode</h2>
+        <p>Step-by-step logic for computing the weekday in Zeller's Congruence.</p>
+      </div>
+
+      <div class="card">
+        <pre class="code-block">START
+
+    CREATE Scanner
+
+    CALL whatDayIsIt()
+
+END
+
+
+FUNCTION whatDayIsIt()
+
+    DISPLAY "Input m/d/y"
+    DISPLAY "ex: 10/27/2026"
+
+    INPUT date
+
+    SPLIT date using "/"
+
+    SET q = day
+    SET m = month
+    SET K = last two digits of year
+    SET J = first two digits of year
+
+    SET h = q + FLOOR(13 * (m + 1) / 5)
+            + K + FLOOR(K / 4)
+            + FLOOR(J / 4) - (2 * J)
+
+    SET h = h MOD 7
+
+    SWITCH h
+
+        CASE 0:
+            DISPLAY "Saturday"
+            BREAK
+
+        CASE 1:
+            DISPLAY "Sunday"
+            BREAK
+
+        CASE 2:
+            DISPLAY "Monday"
+            BREAK
+
+        CASE 3:
+            DISPLAY "Tuesday"
+            BREAK
+
+        CASE 4:
+            DISPLAY "Wednesday"
+            BREAK
+
+        CASE 5:
+            DISPLAY "Thursday"
+            BREAK
+
+        CASE 6:
+            DISPLAY "Friday"
+            BREAK
+
+    END SWITCH
+
+END FUNCTION</pre>
+      </div>
+    </section>
+
+    <section id="contributions">
+      <div class="section-header">
+        <h2>Member Contributions</h2>
+        <p>Zeller’s Congruence Gregorian Calendar — Group Breakdown</p>
+      </div>
+
+      <div class="contrib-grid">
+        <article class="card contrib-card">
+          <div class="contrib-header">
+            <h3 class="contrib-name">REDACTED</h3>
+            <span class="contrib-role">Website Prototyping and Deployment</span>
+          </div>
+          <p><strong>Responsibilities:</strong> Developed a prototype of the website for the Zeller’s Congruence Gregorian Calendar. Uploaded the website’s HTML files to a GitHub repository and deployed the website through GitHub Pages. Also polished the website design to add a contributions and pseudo code section.</p>
+          <p class="contrib-output"><strong>Output:</strong> Prototype Java version (<a href="https://onecompiler.com/java/45ccab6th" target="_blank" rel="noopener noreferrer">onecompiler.com/java/45ccab6th</a>) and live website (<a href="https://blazend.github.io/Zeller-s-Congruence-Gregorian-Calendar/" target="_blank" rel="noopener noreferrer">blazend.github.io/Zeller-s-Congruence-Gregorian-Calendar</a>).</p>
+        </article>
+
+        <article class="card contrib-card">
+          <div class="contrib-header">
+            <h3 class="contrib-name">REDACTED</h3>
+            <span class="contrib-role">Project Initiation, Planning, and Design Support</span>
+          </div>
+          <p><strong>Responsibilities:</strong> Initiated the development of the Zeller’s Congruence calculator website and set December 17 as the target completion date for the other group members. Also participated in the group’s brainstorming sessions and assisted in designing the website.</p>
+          <p class="contrib-output"><strong>Output:</strong> Target completion date for the group’s work, along with contributions to project ideation and website design.</p>
+        </article>
+
+        <article class="card contrib-card">
+          <div class="contrib-header">
+            <h3 class="contrib-name">REDACTED</h3>
+            <span class="contrib-role">Pseudocode Development</span>
+          </div>
+          <p><strong>Responsibilities:</strong> Worked on the development of the program’s pseudocode, which provides a structured, language-independent representation of the Zeller’s Congruence algorithm.</p>
+          <p class="contrib-output"><strong>Output:</strong> Contribution to the pseudocode for the Zeller’s Congruence program.</p>
+        </article>
+
+        <article class="card contrib-card">
+          <div class="contrib-header">
+            <h3 class="contrib-name">REDACTED</h3>
+            <span class="contrib-role">Pseudocode Polishing</span>
+          </div>
+          <p><strong>Responsibilities:</strong> Polished the development of the program’s pseudocode, which provides a structured, language-independent representation of the Zeller’s Congruence algorithm.</p>
+          <p class="contrib-output"><strong>Output:</strong> Contribution to the pseudocode for the Zeller’s Congruence program.</p>
+        </article>
+
+        <article class="card contrib-card">
+          <div class="contrib-header">
+            <h3 class="contrib-name">REDACTED</h3>
+            <span class="contrib-role">Documentation Review and Compilation</span>
+          </div>
+          <p><strong>Responsibilities:</strong> Reviewed and checked the individual contribution document of all group members, then polished, organized, and reconstructed this document to ensure clarity, grammatical accuracy, and a consistent format.</p>
+          <p class="contrib-output"><strong>Output:</strong> Formal and cohesive compilation of all members’ contributions for inclusion in the project documentation.</p>
+        </article>
+
+        <article class="card contrib-card">
+          <div class="contrib-header">
+            <h3 class="contrib-name">REDACTED</h3>
+            <span class="contrib-role">Logo Design</span>
+          </div>
+          <p><strong>Responsibilities:</strong> Responsible for designing the logo for the Zeller’s Congruence Gregorian Calendar website.</p>
+          <p class="contrib-output"><strong>Output:</strong> Logo design for the website.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Zeller's Congruence Calculator · Gregorian Calendar Reference
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
